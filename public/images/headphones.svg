@@ -1,0 +1,10 @@
+<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="200" fill="#f0f0f0"/>
+  <circle cx="70" cy="80" r="35" fill="none" stroke="#000" stroke-width="8"/>
+  <circle cx="230" cy="80" r="35" fill="none" stroke="#000" stroke-width="8"/>
+  <path d="M 105 60 Q 150 20 195 60" fill="none" stroke="#000" stroke-width="8"/>
+  <circle cx="70" cy="80" r="20" fill="#9b59b6"/>
+  <circle cx="230" cy="80" r="20" fill="#9b59b6"/>
+  <text x="150" y="160" font-size="32" fill="white" text-anchor="middle" font-weight="bold">🎧</text>
+  <text x="150" y="195" font-size="18" fill="#333" text-anchor="middle" font-weight="bold">Headphones</text>
+</svg>
