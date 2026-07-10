@@ -1,22 +1,38 @@
-import React from 'react';
+import { Link } from '../router/Router';
+import { useCart } from '../context/CartContext';
+import type { Product } from '../data/products';
 import './ProductCard.css';
 
 interface ProductCardProps {
-  name: string;
-  price: number;
-  image: string;
+  product: Product;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ name, price, image }) => {
+export function ProductCard({ product }: ProductCardProps) {
+  const { addToCart } = useCart();
+
   return (
-    <div className="product-card">
-      <img
-        src={image}
-        alt={name}
-        className="product-image"
-      />
-      <h2 className="product-name">{name}</h2>
-      <p className="product-price">Price: ${price}</p>
-    </div>
+    <article className="product-card">
+      <Link to={`/product/${product.id}`} className="product-card-media">
+        <img src={product.image} alt={product.name} className="product-image" />
+        <span className="product-category-chip">{product.category}</span>
+      </Link>
+      <div className="product-card-body">
+        <Link to={`/product/${product.id}`} className="product-name-link">
+          <h3 className="product-name">{product.name}</h3>
+        </Link>
+        <p className="product-stall">{product.stall}</p>
+        <div className="product-card-footer">
+          <span className="price-tag">${product.price}</span>
+          <button
+            type="button"
+            className="add-btn"
+            onClick={() => addToCart(product.id)}
+            aria-label={`Add ${product.name} to cart`}
+          >
+            Add
+          </button>
+        </div>
+      </div>
+    </article>
   );
-};
+}

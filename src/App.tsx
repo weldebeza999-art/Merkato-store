@@ -1,45 +1,65 @@
-import { ProductCard } from './components/ProductCard';
-import './App.css';
-import laptopImg from './assets/labtop.png';
-import phoneImg from './assets/iphone-17.png';
-import tabletImg from './assets/tablet.png';
-import headphonesImg from './assets/head.png';
-import smartwatchImg from './assets/Smart-Watch.png';
-import cameraImg from './assets/camera.png';
+import { RouterProvider, useRouter, Link } from './router/Router';
+import { CartProvider } from './context/CartContext';
+import { Navbar } from './components/Navbar';
+import { Footer } from './components/Footer';
+import { Home } from './pages/Home';
+import { Shop } from './pages/Shop';
+import { ProductDetail } from './pages/ProductDetail';
+import { About } from './pages/About';
+import { Contact } from './pages/Contact';
+import { Cart } from './pages/Cart';
 
-interface Product {
-  id: number;
-  name: string;
-  price: number;
-  image: string;
+function NotFound() {
+  return (
+    <div className="container product-not-found">
+      <h1>This row of the market doesn't exist.</h1>
+      <p>The page you're looking for wandered off. Let's get you back to the stalls.</p>
+      <Link to="/" className="btn btn-primary">Back to home</Link>
+    </div>
+  );
+}
+
+function Pages() {
+  const { segments } = useRouter();
+  const [root] = segments;
+
+  switch (root) {
+    case undefined:
+      return <Home />;
+    case 'shop':
+      return <Shop />;
+    case 'product':
+      return <ProductDetail />;
+    case 'about':
+      return <About />;
+    case 'contact':
+      return <Contact />;
+    case 'cart':
+      return <Cart />;
+    default:
+      return <NotFound />;
+  }
+}
+
+function AppShell() {
+  return (
+    <div className="app-shell">
+      <Navbar />
+      <main>
+        <Pages />
+      </main>
+      <Footer />
+    </div>
+  );
 }
 
 function App() {
-  const products: Product[] = [
-    { id: 1, name: 'Laptop', price: 1000, image: laptopImg },
-    { id: 2, name: 'Phone', price: 500, image: phoneImg },
-    { id: 3, name: 'Tablet', price: 300, image: tabletImg },
-    { id: 4, name: 'Headphones', price: 150, image: headphonesImg },
-    { id: 5, name: 'Smart Watch', price: 200, image: smartwatchImg },
-    { id: 6, name: 'Camera', price: 800, image: cameraImg },
-  ];
-
   return (
-    <div className="app-container">
-      <div className="app-header">
-        <h1>🛍️ Merkato Store</h1>
-      </div>
-      <div className="products-grid">
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            name={product.name}
-            price={product.price}
-            image={product.image}
-          />
-        ))}
-      </div>
-    </div>
+    <RouterProvider>
+      <CartProvider>
+        <AppShell />
+      </CartProvider>
+    </RouterProvider>
   );
 }
 

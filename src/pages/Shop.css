@@ -1,0 +1,88 @@
+.shop {
+  padding: 44px 24px 90px;
+}
+
+.shop-head h1 {
+  font-size: 2.1rem;
+  margin: 12px 0 8px;
+  text-transform: capitalize;
+}
+
+.shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 30px 0 30px;
+}
+
+.shop-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg-alt);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.filter-chip.is-active {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bg-alt);
+}
+
+.shop-search {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg-alt);
+  min-width: 220px;
+}
+
+.shop-search:focus-visible {
+  outline: 2px solid var(--color-secondary);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.shop-empty {
+  text-align: center;
+  padding: 70px 20px;
+  border: 1px dashed var(--color-line);
+  border-radius: 4px 28px 4px 28px;
+}
+
+.shop-empty h3 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.shop-empty p {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 640px) {
+  .shop-search {
+    width: 100%;
+  }
+}
